@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0909">
+<title>HAZE — Меню · Lounge · Bar · Kitchen</title>
+<meta name="description" content="Меню HAZE Lounge Bar · Kitchen">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0909; --bg2:#141010; --card:#171212;
+  --cream:#F3EBDD; --muted:#A39A8C; --dim:#6f665b;
+  --gold:#C9A46A; --gold2:#E6C98F; --line:rgba(201,164,106,.22);
+  --sans:'Montserrat',system-ui,-apple-system,sans-serif;
+  --serif:'Cormorant Garamond',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--cream);font-family:var(--sans);font-weight:400;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{max-width:600px;margin:0 auto;position:relative}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:72vh;min-height:72svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:60px 28px 40px;overflow:hidden;text-align:center}
+.haze{position:absolute;border-radius:50%;pointer-events:none;will-change:transform}
+.h1{width:120vw;height:120vw;max-width:900px;max-height:900px;left:-40%;top:-30%;
+  background:radial-gradient(circle,rgba(201,164,106,.20),rgba(201,164,106,0) 62%);animation:drift1 22s ease-in-out infinite alternate}
+.h2{width:110vw;height:110vw;max-width:800px;max-height:800px;right:-45%;top:10%;
+  background:radial-gradient(circle,rgba(122,28,48,.30),rgba(122,28,48,0) 60%);animation:drift2 26s ease-in-out infinite alternate}
+.h3{width:90vw;height:90vw;max-width:700px;max-height:700px;left:5%;bottom:-45%;
+  background:radial-gradient(circle,rgba(243,235,221,.08),rgba(243,235,221,0) 60%);animation:drift3 30s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(18%,12%) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-20%,-8%) scale(1.1)}}
+@keyframes drift3{to{transform:translate(12%,-18%) scale(1.2)}}
+.hero-in{position:relative;z-index:2}
+.hero .frame{position:absolute;inset:18px;border:1px solid var(--line);pointer-events:none;z-index:1}
+.hero .frame::before,.hero .frame::after{content:"";position:absolute;width:9px;height:9px;background:var(--gold);transform:rotate(45deg);left:50%;margin-left:-4.5px}
+.hero .frame::before{top:-5px}.hero .frame::after{bottom:-5px}
+.welcome{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:19px;letter-spacing:.04em;margin-bottom:26px;
+  opacity:0;animation:fade 1.4s .2s forwards}
+.logo{width:min(78vw,380px);height:auto;display:block;margin:0 auto;opacity:0;animation:rise 1.6s .4s cubic-bezier(.2,.7,.2,1) forwards;
+  filter:drop-shadow(0 0 28px rgba(255,220,170,.12))}
+.menu-word{margin-top:38px;font-weight:200;letter-spacing:.9em;padding-left:.9em;font-size:13px;color:var(--muted);opacity:0;animation:fade 1.4s 1s forwards}
+.choose{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px;width:min(84vw,400px);opacity:0;animation:fade 1.2s 1.2s forwards}
+.choose button{appearance:none;border:1px solid var(--line);background:rgba(23,18,18,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  color:var(--cream);font-family:var(--sans);padding:18px 8px 16px;cursor:pointer;transition:.3s;position:relative}
+.choose button b{display:block;font-weight:300;letter-spacing:.35em;padding-left:.35em;font-size:14px}
+.choose button i{display:block;font-family:var(--serif);color:var(--gold);font-size:15px;margin-top:6px}
+.choose button:active,.choose button:hover{border-color:var(--gold);background:rgba(201,164,106,.08)}
+.scroll-cue{margin-top:30px;width:1px;height:38px;background:linear-gradient(var(--gold),transparent);opacity:0;animation:fade 1s 1.6s forwards,cue 2.4s 2s ease-in-out infinite}
+@keyframes fade{to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(14px);letter-spacing:.2em}to{opacity:1;transform:none}}
+@keyframes cue{0%,100%{transform:scaleY(.6);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+
+/* ---------- STICKY NAV ---------- */
+.nav{position:sticky;top:0;z-index:40;background:rgba(11,9,9,.86);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+  border-bottom:1px solid var(--line)}
+.nav-top{display:flex;align-items:center;justify-content:space-between;padding:12px 18px 10px;gap:12px}
+.nav-logo{height:20px;width:auto;opacity:.95}
+.tabs{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;position:relative}
+.tabs button{appearance:none;border:0;background:none;color:var(--muted);font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.22em;
+  padding:8px 14px 8px 16px;border-radius:999px;cursor:pointer;position:relative;z-index:1;transition:color .3s}
+.tabs button.on{color:#1a1310}
+.tabs .pill{position:absolute;top:3px;bottom:3px;left:3px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));transition:transform .4s cubic-bezier(.3,.8,.2,1),width .4s}
+.search-btn{appearance:none;border:1px solid var(--line);background:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--gold)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 18px 12px;scrollbar-width:none;scroll-behavior:smooth}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;color:var(--muted);font-size:12.5px;font-weight:400;letter-spacing:.04em;padding:7px 13px;border:1px solid rgba(243,235,221,.10);border-radius:999px;white-space:nowrap;transition:.25s}
+.chips a.on{color:var(--gold2);border-color:var(--gold);background:rgba(201,164,106,.08)}
+.searchbar{display:none;padding:0 18px 12px}
+.searchbar.show{display:block}
+.searchbar input{width:100%;background:var(--card);border:1px solid var(--line);color:var(--cream);font-family:var(--sans);font-size:16px;padding:11px 16px;border-radius:999px;outline:none}
+.searchbar input::placeholder{color:var(--dim)}
+.searchbar input:focus{border-color:var(--gold)}
+.searchbar input::-webkit-search-cancel-button{-webkit-appearance:none}
+
+/* ---------- SECTIONS ---------- */
+main{padding:6px 0 30px}
+.sec{padding:46px 22px 8px;scroll-margin-top:118px}
+.sec-head{text-align:center;margin-bottom:26px}
+.sec-num{font-size:11px;font-weight:500;letter-spacing:.4em;padding-left:.4em;color:var(--gold)}
+.sec-title{font-weight:300;font-size:22px;letter-spacing:.28em;padding-left:.28em;text-transform:uppercase;margin-top:10px;line-height:1.35}
+.sec-en{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:18px;margin-top:4px}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}
+.orn span{height:1px;width:56px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn span:last-child{transform:scaleX(-1)}
+.orn i{width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.cols{display:flex;justify-content:flex-end;gap:0;margin:-6px 0 6px;font-size:10.5px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.cols span{width:66px;text-align:right}
+.item{display:flex;align-items:baseline;gap:10px;padding:13px 0;border-bottom:1px solid rgba(243,235,221,.06)}
+.item:last-child{border-bottom:0}
+.item .nm{flex:0 1 auto;min-width:0}
+.item .t{font-size:15.5px;font-weight:400;line-height:1.35;letter-spacing:.01em}
+.item .d{font-size:12.5px;color:var(--muted);font-weight:300;margin-top:4px;line-height:1.5}
+.item .dots{flex:1 1 18px;border-bottom:1px dotted rgba(201,164,106,.35);transform:translateY(-4px);min-width:18px}
+.item .p{font-weight:500;color:var(--gold2);font-size:15.5px;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.02em}
+.item .p small{font-size:.8em;color:var(--gold);margin-left:2px;font-weight:400}
+.item .p2{display:flex;margin-left:auto}
+.item .p2 span{width:66px;text-align:right;font-weight:500;color:var(--gold2);font-size:15px;font-variant-numeric:tabular-nums}
+.item .p2 span.no{color:var(--dim)}
+.item .ask{font-size:11.5px;color:var(--muted);font-style:italic;font-family:var(--serif);font-size:15px;white-space:nowrap}
+.item.big{display:block;background:linear-gradient(160deg,rgba(201,164,106,.07),rgba(201,164,106,.015));border:1px solid var(--line);padding:18px 18px 16px;margin:10px 0 14px;position:relative}
+.item.big .row{display:flex;align-items:baseline;gap:10px}
+.item.big .row>span{margin-left:auto}
+.item.big .t{font-size:16.5px;letter-spacing:.06em}
+.item.big .d{margin-top:9px;font-size:13px;line-height:1.75}
+.item.big::before{content:"";position:absolute;top:-4px;left:18px;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.hidden{display:none!important}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.empty{text-align:center;color:var(--muted);padding:60px 20px;font-family:var(--serif);font-style:italic;font-size:19px}
+.res-head{padding:26px 22px 0;color:var(--gold);font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+
+/* ---------- FOOTER ---------- */
+footer{text-align:center;padding:50px 24px calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--line);margin-top:30px;position:relative;overflow:hidden}
+footer img{width:170px;opacity:.9}
+footer p{color:var(--muted);font-size:12px;font-weight:300;letter-spacing:.08em;margin-top:18px;line-height:1.8}
+footer .thanks{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:20px;letter-spacing:.02em;margin-top:22px}
+.totop{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:45;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(11,9,9,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--gold);
+  display:grid;place-items:center;opacity:0;pointer-events:none;transition:.3s;cursor:pointer}
+.totop.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.welcome,.logo,.menu-word,.choose,.scroll-cue{opacity:1}.reveal{opacity:1;transform:none}}
+@media (min-width:640px){.sec{padding-left:34px;padding-right:34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="haze h1"></div><div class="haze h2"></div><div class="haze h3"></div>
+  <div class="frame"></div>
+  <div class="hero-in">
+    <div class="welcome">Добро пожаловать</div>
+    <img class="logo" src="logo.png" alt="HAZE — Lounge · Bar · Kitchen" width="762" height="297">
+    <div class="menu-word">МЕНЮ</div>
+    <div class="choose">
+      <button data-go="kitchen"><b>КУХНЯ</b><i>Kitchen</i></button>
+      <button data-go="bar"><b>БАР</b><i>Bar</i></button>
+    </div>
+    <div class="scroll-cue" style="margin-left:auto;margin-right:auto"></div>
+  </div>
+</header>
+
+<nav class="nav" id="nav">
+  <div class="nav-top">
+    <img class="nav-logo" src="logo_mark.png" alt="HAZE">
+    <div class="tabs" id="tabs">
+      <span class="pill" id="pill"></span>
+      <button data-tab="kitchen" class="on">КУХНЯ</button>
+      <button data-tab="bar">БАР</button>
+    </div>
+    <button class="search-btn" id="sbtn" aria-label="Поиск">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    </button>
+  </div>
+  <div class="searchbar" id="sbar"><input id="q" type="search" placeholder="Найти блюдо или напиток…" autocomplete="off"></div>
+  <div class="chips" id="chips"></div>
+</nav>
+
+<main id="main"></main>
+
+<footer>
+  <img src="logo.png" alt="HAZE">
+  <div class="thanks">Приятного вечера</div>
+  <p>Все цены указаны в тенге&nbsp;₸</p>
+</footer>
+</div>
+<button class="totop" id="totop" aria-label="Наверх">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 15l6-6 6 6"/></svg>
+</button>
+
+<script>
+/* =========  МЕНЮ: здесь меняются названия и цены  ========= */
+const MENU = [
+ {tab:'kitchen', id:'soups', ru:'Супы', en:'Soups', items:[
+  ['Тайский том-ям',3200],['Рамен говяжий',2990],['Рамен куриный',2790],['Солянка',2590],['Уха из сёмги',2790],['Шорпа по-казахски',2690]]},
+ {tab:'kitchen', id:'main', ru:'Вторые блюда', en:'Main Courses', items:[
+  ['Курица терияки',2790],['Бефстроганов',3190],['Шницель из курицы',2890],['Мясо по-китайски',2790],
+  ['Колбаски на гриле',3190,'с картофельным пюре'],['Шницель из конины',3090],['Рёбрышки конфи',4490,'с картофельным пюре'],['Жареный сазан',2490]]},
+ {tab:'kitchen', id:'steaks', ru:'Стейки', en:'Steaks', items:[
+  ['Рибай',6490,'с картофельными лодочками'],['Ти-бон',5990],['Стейк из сёмги «Шардоне»',5290,'со шпинатом'],['Пеппер-стейк',4890],['Медальоны',4690,'в грибном соусе']]},
+ {tab:'kitchen', id:'hot', ru:'Горячие закуски', en:'Hot Appetizers', items:[
+  ['Креветки в соусе «Динамит»',3090],['Курица в соусе «Динамит»',2890],['Пивные креветки',3590],['Крылышки Buffalo',3190,'12 шт в порции'],
+  ['Бараньи семечки',2390],['Крылышки',2790,'12 шт в порции'],['Стрипсы',3090,'10 шт в порции'],['Хе из требухи',2490],['Хе из огурцов к водке',2290]]},
+ {tab:'kitchen', id:'beer', ru:'Пивные сеты', en:'Beer Sets', big:true, items:[
+  ['Пивной сет Small',null,'Стрипсы · курица в соусе «Динамит» · крылышки · чипсы · жареный чечил · охотничьи сосиски'],
+  ['Пивной сет Big',null,'Пивные креветки · крылышки · бараньи семечки · чесночные гренки · куриные колбаски (2 шт) · луковые кольца']]},
+ {tab:'kitchen', id:'salads', ru:'Салаты', en:'Salads', items:[
+  ['Цезарь с курицей',2890],['Хрустящие баклажаны с апельсинами',2890],['Греческий салат',2790],['Цезарь с креветками',3090],['Малибу',2790],['Тёплый салат из конины',3090]]},
+ {tab:'kitchen', id:'rolls', ru:'Роллы', en:'Rolls', items:[
+  ['Филадельфия Black',3190],['Калифорния с креветками',2890],['Rich ролл',2890],['Цезарь темпура',2790],['Креветки темпура',2890],['Сяке темпура',2890],['Цезарь запечённый',2890],['Поцелуй гейши',3290]]},
+ {tab:'kitchen', id:'pizza', ru:'Пицца неаполитано', en:'Neapolitan Pizza', items:[
+  ['Маргарита',2990],['Салями',2890],['Четыре сыра',2990],['Четыре сезона',3090],['С сыром страчателла',3690],['Мексиканская',2890],['С сыром халуми',2990],['Болоньезе',2790]]},
+ {tab:'kitchen', id:'grill', ru:'Шашлык', en:'Grill', items:[
+  ['Окорочка BBQ',1500,'без костей'],['Утка',1600],['Баранина',1600],['Филе курицы',2000],['Люля',2100],['Люля с сыром',2300]]},
+ {tab:'kitchen', id:'pasta', ru:'Пасты', en:'Pasta', items:[
+  ['Паста Альфредо',2590],['Лингвини с креветками',3290],['Паста с фрикадельками',3090],['Паста Болоньезе',2790],['Паста с сёмгой',2990],['Лазанья',3290]]},
+ {tab:'kitchen', id:'sides', ru:'Гарниры', en:'Side Dishes', items:[
+  ['Картофельные дольки',1200],['Рис припущенный',890],['Нежное пюре',890],['Овощи гриль',990]]},
+ {tab:'kitchen', id:'banquet', ru:'Банкетные блюда', en:'Banquet', items:[
+  ['Мясное плато',33990],['Гранд микс',29990],['Ассорти из шашлыка',25990]]},
+
+ {tab:'bar', id:'lemon', ru:'Лимонады', en:'Lemonades', cols:['Кувшин','0,4 л'], items:[
+  ['Манго — ананас',[2290,1190]],['Вишня — гранат',[2290,1190]],['Вкус солнца',[2290,1190]],['Зелёный заряд',[2290,1190]],
+  ['Малина — банан',[2290,1190]],['Мохито',[1990,1090]],['Клубника — киви — грейпфрут',[2290,1190]],['Ice Tea персик',[1990,null]]]},
+ {tab:'bar', id:'tea', ru:'Чай', en:'Tea', items:[
+  ['Ташкентский',1290],['Имбирный',1390],['Облепиховый',1400],['Марокко',1400],['Ягодный',1400],['Тары-чай',1890],['Чёрный',500],['Зелёный',600],['Чай с молоком',890]]},
+ {tab:'bar', id:'cocktails', ru:'Алкогольные коктейли', en:'Cocktails', items:[
+  ['Long Island',2490],['Long Energy',2490],['Aperol Spritz',2090],['Tequila Sunrise',1890],['Red Passion',1990],['Aloha',2090],['Porn Star',2090]]},
+ {tab:'bar', id:'mocktails', ru:'Безалкогольные коктейли', en:'Mocktails', items:[
+  ['Red Orange',1790],['Морской бриз',1990],['Тропический рай',1790],['Малиновый тоник',1790],['Феникс',1990]]},
+ {tab:'bar', id:'shots', ru:'Шоты', en:'Shots', items:[['B-52',1890],['B-53',1690]]},
+ {tab:'bar', id:'shakes', ru:'Милкшейки', en:'Milkshakes', items:[
+  ['Клубничный',1890],['Шоколадный',1890],['Молочный',1890],['Банановый',1990],['Oreo',1990]]},
+ {tab:'bar', id:'fresh', ru:'Фреш', en:'Fresh Juices', items:[['Апельсиновый',1890],['Морковный',1490],['Яблоко — свёкла',1790]]},
+];
+/* ========================================================== */
+
+const fmt=n=>n.toLocaleString('ru-RU').replace(/\u00a0|,/g,' ');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function itemHTML(it,sec){
+  const [t,p,d]=it;
+  const desc=d?`<div class="d">${esc(d)}</div>`:'';
+  if(sec.big){
+    const pr=p?`<span class="p">${fmt(p)}<small>₸</small></span>`:`<span class="ask">цена у официанта</span>`;
+    return `<div class="item big"><div class="row"><div class="nm"><div class="t">${esc(t)}</div></div>${pr}</div>${desc}</div>`;
+  }
+  let pr;
+  if(Array.isArray(p)) pr=`<div class="p2">${p.map(x=>x?`<span>${fmt(x)}</span>`:'<span class="no">—</span>').join('')}</div>`;
+  else pr=`<span class="p">${fmt(p)}<small>₸</small></span>`;
+  return `<div class="item"><div class="nm"><div class="t">${esc(t)}</div>${desc}</div>${Array.isArray(p)?'':'<span class="dots"></span>'}${pr}</div>`;
+}
+const main=document.getElementById('main'), chips=document.getElementById('chips');
+let tab='kitchen';
+function render(){
+  const secs=MENU.filter(s=>s.tab===tab);
+  main.innerHTML=secs.map((s,i)=>`
+   <section class="sec" id="${s.id}">
+     <div class="sec-head reveal">
+       <div class="sec-num">${String(i+1).padStart(2,'0')}</div>
+       <h2 class="sec-title">${esc(s.ru)}</h2>
+       <div class="sec-en">${esc(s.en)}</div>
+       <div class="orn"><span></span><i></i><span></span></div>
+     </div>
+     ${s.cols?`<div class="cols">${s.cols.map(c=>`<span>${c}</span>`).join('')}</div>`:''}
+     <div class="list">${s.items.map(it=>itemHTML(it,s)).join('')}</div>
+   </section>`).join('');
+  chips.innerHTML=secs.map(s=>`<a href="#${s.id}" data-id="${s.id}">${esc(s.ru)}</a>`).join('');
+  observe();
+}
+/* tabs */
+const tabsEl=document.getElementById('tabs'), pill=document.getElementById('pill');
+function movePill(){const b=tabsEl.querySelector('button.on');pill.style.width=b.offsetWidth+'px';pill.style.transform=`translateX(${b.offsetLeft-3}px)`}
+function setTab(t,scroll){
+  tab=t; tabsEl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t)); movePill();
+  clearSearch(); render();
+  if(scroll) scrollTo({top:heroH(),behavior:'smooth'});
+}
+const heroH=()=>document.querySelector('.hero').offsetHeight;
+tabsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.tab!==tab){const was=scrollY>heroH()-2;setTab(b.dataset.tab,false);
+  if(was) scrollTo({top:heroH(),behavior:'instant'})}});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.go,true)));
+/* reveal + active chip */
+let io1,io2;
+function observe(){
+  io1&&io1.disconnect(); io2&&io2.disconnect();
+  io1=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io1.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io1.observe(el));
+  io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+    chips.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.id===e.target.id));
+    const a=chips.querySelector(`a[data-id="${e.target.id}"]`); if(a) chips.scrollTo({left:a.offsetLeft-chips.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});
+  }}),{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('.sec').forEach(el=>io2.observe(el));
+}
+/* search */
+const sbar=document.getElementById('sbar'), q=document.getElementById('q');
+document.getElementById('sbtn').addEventListener('click',()=>{sbar.classList.toggle('show');if(sbar.classList.contains('show')){q.focus()}else{clearSearch();render()}});
+function clearSearch(){q.value='';chips.classList.remove('hidden')}
+const norm=s=>s.toLowerCase().replace(/ё/g,'е');
+q.addEventListener('input',()=>{
+  const v=norm(q.value.trim());
+  if(!v){chips.classList.remove('hidden');render();return}
+  chips.classList.add('hidden'); if(scrollY>heroH()) scrollTo({top:heroH()});
+  const res=[];
+  MENU.forEach(s=>s.items.forEach(it=>{if(norm(it[0]+' '+(it[2]||'')+' '+s.ru).includes(v)) res.push({s,it})}));
+  main.innerHTML=res.length?`<div class="res-head">Найдено: ${res.length}</div><section class="sec" style="padding-top:14px">${
+    res.map(r=>itemHTML(r.it,r.s).replace('<div class="t">',`<div class="d" style="margin:0 0 3px;color:var(--gold);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase">${esc(r.s.ru)}${r.s.cols&&Array.isArray(r.it[1])?' · '+r.s.cols.join(' / '):''}</div><div class="t">`)).join('')}</section>`
+    :`<div class="empty">Ничего не найдено</div>`;
+});
+/* to top */
+const totop=document.getElementById('totop');
+addEventListener('scroll',()=>totop.classList.toggle('show',scrollY>innerHeight*1.2),{passive:true});
+totop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+addEventListener('resize',movePill);
+render(); requestAnimationFrame(movePill); document.fonts&&document.fonts.ready.then(movePill);
+</script>
+</body>
+</html>
