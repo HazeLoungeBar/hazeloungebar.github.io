@@ -130,6 +130,7 @@ main{padding:6px 0 30px}
 .item .p2{display:flex;margin-left:auto}
 .item .p2 span{width:66px;text-align:right;font-weight:500;color:var(--gold2);font-size:15px;font-variant-numeric:tabular-nums}
 .item .p2 span.no{color:var(--dim)}
+.item .blank{display:inline-flex;align-items:baseline;gap:4px}.item .blank i{display:inline-block;width:64px;border-bottom:1px solid rgba(230,201,143,.7);height:1em}
 .item .ask{font-size:11.5px;color:var(--muted);font-style:italic;font-family:var(--serif);font-size:15px;white-space:nowrap}
 .item.big{display:block;background:linear-gradient(160deg,rgba(201,164,106,.07),rgba(201,164,106,.015));border:1px solid var(--line);padding:18px 18px 16px;margin:10px 0 14px;position:relative}
 .item.big .row{display:flex;align-items:baseline;gap:10px}
@@ -260,7 +261,7 @@ function itemHTML(it,sec){
   const [t,p,d]=it;
   const desc=d?`<div class="d">${esc(d)}</div>`:'';
   if(sec.big){
-    const pr=p?`<span class="p">${fmt(p)}<small>₸</small></span>`:`<span class="ask">цена у официанта</span>`;
+    const pr=p?`<span class="p">${fmt(p)}<small>₸</small></span>`:`<span class="p blank"><i></i><small>₸</small></span>`;
     return `<div class="item big"><div class="row"><div class="nm"><div class="t">${esc(t)}</div></div>${pr}</div>${desc}</div>`;
   }
   let pr;
