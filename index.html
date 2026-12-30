@@ -164,7 +164,7 @@ footer .thanks{font-family:var(--serif);font-style:italic;color:var(--gold);font
   <div class="hero-bg"></div><div class="haze h1"></div><div class="haze h2"></div><div class="haze h3"></div>
   <div class="frame"></div>
   <div class="hero-in">
-    <div class="welcome">Добро пожаловать</div>
+    <div class="welcome">Қош келдіңіз</div>
     <img class="logo" src="logo.png" alt="HAZE — Lounge · Bar · Kitchen" width="762" height="297">
     <div class="menu-word">МЕНЮ</div>
     <div class="choose">
@@ -273,7 +273,7 @@ const ICON={"soups": "<path d=\"M4 11h16a1 1 0 0 1 1 1v.5c0 1.5 -2.517 5.573 -4 
 const svgI=(id,c)=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">${ICON[id]||''}</svg>`;
 const main=document.getElementById('main'), chips=document.getElementById('chips');
 const PHOTOS={
- main:['entrance.jpg','Добро пожаловать','HAZE Lounge'], beer:['vip.jpg','VIP-зал','для особых вечеров'], pizza:['lounge.jpg','Лаунж-зона','уют и атмосфера'], pasta:['cabin.jpg','Кабины','для вашей компании'],
+ main:['entrance.jpg','HAZE','lounge · bar · kitchen'], beer:['vip.jpg','VIP-зал','для особых вечеров'], pizza:['lounge.jpg','Лаунж-зона','уют и атмосфера'], pasta:['cabin.jpg','Кабины','для вашей компании'],
  tea:['hall.jpg','Бар','коктейли и напитки'], mocktails:['room.jpg','Кабины','приватный отдых'], whisky:['vip2.jpg','VIP-зал','отдых в кругу своих']};
 const photoHTML=id=>{const p=PHOTOS[id];return p?`<figure class="photo reveal"><img src="img/${p[0]}" alt="${p[1]}" loading="lazy"><span class="pf"></span><figcaption><b>${p[1]}</b><i>${p[2]}</i></figcaption></figure>`:''};
 const pagebg=document.getElementById('pagebg');
