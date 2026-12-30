@@ -81,11 +81,15 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;op
 .searchbar input::-webkit-search-cancel-button{-webkit-appearance:none}
 
 
+
+.hero .welcome{font-size:34px;color:#F1D9A8;margin-bottom:22px;text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.8)}
+.hero .menu-word{font-size:24px;font-weight:300;letter-spacing:.7em;padding-left:.7em;color:#F3EBDD;margin-top:30px;text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.8)}
+.hero .logo{filter:drop-shadow(0 2px 16px rgba(0,0,0,.85))}
+.choose button{background:rgba(11,9,9,.45);border-color:rgba(230,201,143,.6)}.choose button b,.choose button i{text-shadow:0 1px 8px rgba(0,0,0,.9)}
 /* ---------- INTERIOR PHOTOS ---------- */
 .hero-bg{position:absolute;inset:0;background:url(img/hero.jpg) center 42%/cover no-repeat;transform:scale(1.06);animation:kb 24s ease-in-out infinite alternate}
 .hero-bg::after{content:"";position:absolute;inset:0;background:
-  radial-gradient(ellipse at 50% 42%,rgba(11,9,9,.42) 0%,rgba(11,9,9,.15) 45%,rgba(11,9,9,.55) 85%),
-  linear-gradient(180deg,rgba(11,9,9,.45) 0%,rgba(11,9,9,.05) 30%,rgba(11,9,9,.25) 65%,#0b0909 100%)}
+  linear-gradient(180deg,rgba(11,9,9,.25) 0%,rgba(11,9,9,0) 25%,rgba(11,9,9,.1) 70%,#0b0909 100%)}
 @keyframes kb{to{transform:scale(1.16) translateY(-2%)}}
 .pagebg{position:fixed;inset:0;z-index:0;pointer-events:none;background-position:center;background-size:cover;opacity:0;transition:opacity .8s}
 .pagebg.on{opacity:.2}
@@ -167,7 +171,7 @@ footer .thanks{font-family:var(--serif);font-style:italic;color:var(--gold);font
 <div class="wrap">
 
 <header class="hero">
-  <div class="hero-bg"></div><div class="haze h1"></div><div class="haze h2"></div><div class="haze h3"></div>
+  <div class="hero-bg"></div>
   <div class="frame"></div>
   <div class="hero-in">
     <div class="welcome">Қош келдіңіз</div>
